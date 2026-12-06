@@ -46,6 +46,7 @@ section{position:relative;z-index:2;min-height:100vh;padding:5rem 1.5rem;display
 .vinil{width:140px;height:140px;border-radius:50%;margin:0 auto 1.5rem;background:radial-gradient(circle,var(--vermelho) 18%,#222 19%,#333 40%,#222 41%,#333 60%,#222 61%);animation:girar 4s linear infinite}
 @keyframes girar{to{transform:rotate(360deg)}}
 .nome-musica{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--vermelho);margin-bottom:.5rem}
+.dica{font-size:1rem;opacity:.75;margin-top:.8rem}
 #final{background:radial-gradient(circle at center,#fde8ec,transparent 70%)}
 #final .grande{font-size:clamp(3rem,10vw,5rem);animation:pulso 1.5s infinite;display:block;margin:1rem 0}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;gap:1rem;padding:.7rem;background:rgba(255,248,240,.85);backdrop-filter:blur(6px);flex-wrap:wrap;font-size:1rem}
@@ -111,7 +112,9 @@ nav a{color:var(--vermelho);text-decoration:none}
     <div class="vinil"></div>
     <p class="nome-musica">Heaven</p>
     <p>Toda vez que eu ouço esta música, é em você que eu penso.</p>
-    <a class="botao" href="https://www.youtube.com/watch?v=3eT464L1YRA" target="_blank" rel="noopener" style="margin-top:1.2rem">▶ Tocar Heaven</a>
+    <div class="player" id="player"></div>
+    <a class="botao" id="linkMusica" href="https://www.youtube.com/watch?v=3eT464L1YRA" target="_blank" rel="noopener" style="margin-top:1.2rem">▶ Abrir Heaven no YouTube</a>
+    <p class="dica">Se o play não aparecer aqui, é só tocar no botão acima ♥</p>
   </div>
 </section>
 
@@ -154,6 +157,13 @@ motivos.forEach((m, i) => {
   const p = document.createElement('p'); p.textContent = m;
   d.append(n, p); lista.appendChild(d);
 });
+
+// Player embutido do YouTube (ID 3eT464L1YRA) + botão de reserva
+function montarPlayer(){
+  const box = document.getElementById('player');
+  box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/3eT464L1YRA?rel=0" height="220" title="Heaven" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+}
+montarPlayer();
 
 function abrir(){ document.getElementById('abertura').classList.add('sumir'); chuvaDeCoracoes(); }
 
