@@ -39,6 +39,14 @@ section{position:relative;z-index:2;min-height:100vh;padding:5rem 1.5rem;display
 .motivo .num{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--vermelho);line-height:1}
 .motivo .num::after{content:" ♥";font-size:1.2rem}
 
+/* ===== NOSSA FOTO ===== */
+.foto-caixa{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.6s ease,opacity 1.2s ease}
+.foto-caixa.aberta{max-height:2400px;opacity:1}
+.foto-moldura{margin:2rem auto 0;width:min(340px,82vw);padding:12px;background:#fff;border-radius:20px;box-shadow:0 18px 45px rgba(201,72,91,.3)}
+.foto-moldura img{width:100%;display:block;border-radius:14px}
+.eu-te-amo{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,9vw,4rem);color:var(--vermelho);margin-top:1.6rem;opacity:0;transform:scale(.7);transition:opacity 1s ease .8s,transform 1s ease .8s}
+.foto-caixa.aberta .eu-te-amo{opacity:1;transform:scale(1)}
+
 /* ===== CARTA COM SELO ===== */
 .envelope-caixa{display:flex;flex-direction:column;align-items:center;text-align:center}
 .selo-grande{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0657c,#a83448);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 26px rgba(90,42,53,.4);border:4px solid #d4748a;margin-bottom:1.4rem;animation:pulso 2.2s infinite}
@@ -139,14 +147,20 @@ nav a{color:var(--vermelho);text-decoration:none}
     <p>Quero continuar construindo, tijolinho por tijolinho, o nosso universo.</p>
     <span class="grande">💞</span>
     <h1>Pra sempre, você.</h1>
-    <br><button class="botao" onclick="chuvaDeCoracoes()">Clica aqui ♥</button>
+    <br><button class="botao" onclick="mostrarFoto()">Clique aqui ♥</button>
+    <div class="foto-caixa" id="fotoCaixa">
+      <div class="foto-moldura">
+        <img src="foto/file_000000008fb8820eadf3f6f0b9528602.png" alt="Nós dois" onerror="this.src='foto/nos.jpg'">
+      </div>
+      <p class="eu-te-amo">Eu te amo, meu neném ♥</p>
+    </div>
   </div>
 </section>
 
 <script>
 const motivos = [
   "Oi meu amor, eu ainda me lembro a primeira vez falei com vc e te achei tão linda que não acreditei que fosse real.",
-  "A primeira vez que senti que realmente estava apaixonado por vc, foi logo nos primeiros dias conversando com vc, quando me peguei pensando em momentos aleatórios, e percebendo a felicidade que eu sentia ao te ver.",
+  "A primeira vez que senti que realmente estava apaixonado por vc, foi logo nos primeiros dias conversando com vc, com quando me peguei pensando em momentos aleatórios, e percebendo a felicidade que eu sentia ao te ver.",
   "E eu me senti tão importante quando vc me ligou naquela noite que eu estava no bar, mas fiz questão de tentar fazer de  tudo pra te acalmar (coisa que n fiz ultimamente desculpa).",
   "Vc me faz muito feliz, sinto falta de vc me perturbando com o baralho tirando coisas sobre mim kakakak",
   "Todos as horas que eu ficava em ligaçao eram as horas mais felizes do meu dia e era e ainda é o motivo dos meus sorrisos.",
@@ -179,6 +193,14 @@ function abrirCarta(){
   document.getElementById('caixaSelo').style.display = 'none';
   chuvaDeCoracoes();
   setTimeout(function(){ c.scrollIntoView({behavior:'smooth', block:'start'}); }, 200);
+}
+
+function mostrarFoto(){
+  var f = document.getElementById('fotoCaixa');
+  if(f.classList.contains('aberta')) return;
+  f.classList.add('aberta');
+  chuvaDeCoracoes();
+  setTimeout(function(){ f.scrollIntoView({behavior:'smooth', block:'center'}); }, 300);
 }
 
 function abrir(){ document.getElementById('abertura').classList.add('sumir'); chuvaDeCoracoes(); }
