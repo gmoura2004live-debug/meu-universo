@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu universo chamado você</title>
+<meta property="og:title" content="Meu universo chamado você 💖">
+<meta property="og:description" content="Uma surpresa feita só para você, meu neném.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#fff8f0;--rosa:#f7c6d0;--rosa-forte:#e88aa0;--vermelho:#c9485b;--texto:#5a2a35}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cormorant Garamond',serif;color:var(--texto);background:linear-gradient(180deg,var(--creme),#fde8ec 50%,var(--creme));overflow-x:hidden;font-size:1.2rem;line-height:1.7}
+h1,h2{font-family:'Great Vibes',cursive;color:var(--vermelho);font-weight:400}
+h1{font-size:clamp(2.8rem,9vw,5.5rem);line-height:1.1}
+h2{font-size:clamp(2.4rem,7vw,3.8rem);margin-bottom:1.5rem;text-align:center}
+#abertura{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(circle,#fde8ec,var(--rosa));transition:opacity 1.2s,visibility 1.2s}
+#abertura.sumir{opacity:0;visibility:hidden}
+#abertura p{font-size:1.4rem;margin:1rem 0 2rem}
+.botao{background:var(--vermelho);color:#fff;border:none;padding:.9rem 2.2rem;border-radius:50px;font-family:inherit;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 25px rgba(201,72,91,.35);transition:transform .3s}
+.botao:hover{transform:scale(1.07)}
+.coracao-pulso{font-size:4rem;animation:pulso 1.2s infinite}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.flutuante{position:fixed;bottom:-40px;pointer-events:none;z-index:1;animation:subir linear forwards;opacity:.7}
+@keyframes subir{to{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+section{position:relative;z-index:2;min-height:100vh;padding:5rem 1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.conteudo{max-width:720px;width:100%}
+.cartao{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:24px;padding:2.5rem 2rem;box-shadow:0 15px 40px rgba(201,72,91,.15);border:1px solid #f7d5dc}
+.centro{text-align:center}
+.revelar{opacity:0;transform:translateY(40px);transition:all 1s ease}
+.revelar.visivel{opacity:1;transform:none}
+#inicio .subtitulo{font-size:1.5rem;font-style:italic;margin:1rem 0}
+.seta{display:inline-block;margin-top:2.5rem;font-size:2rem;color:var(--rosa-forte);animation:pulso 2s infinite;text-decoration:none}
+.motivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;max-width:1000px;width:100%}
+.motivo{background:#fff;border-radius:20px;padding:1.6rem;box-shadow:0 8px 25px rgba(201,72,91,.12);border-top:4px solid var(--rosa-forte);transition:transform .4s,box-shadow .4s,opacity 1s}
+.motivo:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 35px rgba(201,72,91,.25)}
+.motivo p{white-space:pre-wrap}
+.motivo .num{font-family:'Great Vibes',cursive;font-size:2.4rem;color:var(--vermelho);line-height:1}
+.motivo .num::after{content:" ♥";font-size:1.2rem}
+.carta{background:#fffdf8;border-radius:6px;padding:2.5rem 2rem;box-shadow:0 15px 40px rgba(90,42,53,.15);background-image:repeating-linear-gradient(transparent,transparent 33px,#f3dfe3 34px);line-height:34px}
+.carta p{margin-bottom:34px}
+.assinatura{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--vermelho);text-align:right}
+.player{width:100%;border-radius:16px;overflow:hidden;margin-top:1rem}
+.player iframe{width:100%;border:0;border-radius:16px}
+.vinil{width:140px;height:140px;border-radius:50%;margin:0 auto 1.5rem;background:radial-gradient(circle,var(--vermelho) 18%,#222 19%,#333 40%,#222 41%,#333 60%,#222 61%);animation:girar 4s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+#final{background:radial-gradient(circle at center,#fde8ec,transparent 70%)}
+#final .grande{font-size:clamp(3rem,10vw,5rem);animation:pulso 1.5s infinite;display:block;margin:1rem 0}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;gap:1rem;padding:.7rem;background:rgba(255,248,240,.85);backdrop-filter:blur(6px);flex-wrap:wrap;font-size:1rem}
+nav a{color:var(--vermelho);text-decoration:none}
+@media(max-width:600px){nav{display:none}.cartao,.carta{padding:2rem 1.3rem}}
+</style>
+</head>
+<body>
+
+<div id="abertura">
+  <div class="coracao-pulso">💖</div>
+  <h1>Meu neném,</h1>
+  <p>preparei uma coisa só pra você...</p>
+  <button class="botao" onclick="abrir()">Abrir com carinho ♥</button>
+</div>
+
+<nav>
+  <a href="#inicio">Início</a><a href="#motivos">Motivos</a><a href="#declaracao">Declaração</a>
+  <a href="#carta">Carta</a><a href="#musica">Música</a><a href="#final">Nós</a>
+</nav>
+
+<section id="inicio" class="centro">
+  <div class="conteudo revelar">
+    <h1>Meu universo chamado você</h1>
+    <p class="subtitulo">Bem-vinda, meu neném.</p>
+    <p>Este cantinho da internet foi feito só para você. Cada palavra aqui saiu do meu coração, cada coração que flutua na tela é um pedacinho do que eu sinto. Respira fundo, vai com calma e lembra: em todo este universo, é você quem faz tudo brilhar.</p>
+    <a href="#motivos" class="seta">⌄</a>
+  </div>
+</section>
+
+<section id="motivos">
+  <h2 class="revelar">15 motivos pelos quais eu te amo</h2>
+  <div class="motivos" id="listaMotivos"></div>
+</section>
+
+<section id="declaracao">
+  <div class="conteudo cartao centro revelar">
+    <h2>Minha declaração</h2>
+    <p>Meu neném, antes de você eu achava que conhecia o amor. Depois de você, entendi que eu só conhecia a palavra. Você é o meu lugar seguro, a risada que eu mais gosto de ouvir, o pensamento que chega antes de eu dormir e continua lá quando eu acordo.</p><br>
+    <p>Eu amo o seu jeito, os seus detalhes, até as coisas que você acha que ninguém percebe. Eu percebo. E amo cada uma delas. Se o mundo inteiro fosse um céu cheio de estrelas, eu ainda escolheria olhar pra você.</p><br>
+    <p><strong>Eu te amo. Hoje, amanhã e em todos os dias que ainda vamos inventar juntos.</strong></p>
+  </div>
+</section>
+
+<section id="carta">
+  <div class="conteudo revelar">
+    <h2>Uma carta sincera</h2>
+    <div class="carta">
+      <p>Meu neném,</p>
+      <p>Escrevo esta carta com o coração aberto, sem desculpas prontas. Eu sei que algumas atitudes minhas te magoaram, e só de pensar que eu fui o motivo de alguma lágrima sua, sinto um aperto que não sei explicar.</p>
+      <p>Você não merecia passar por isso. Você merece cuidado, paciência e a certeza de que é amada, e houve momentos em que eu falhei em te dar isso. Me arrependo de verdade. Não quero diminuir o que você sentiu nem fingir que não aconteceu.</p>
+      <p>Quero que você saiba que eu tenho refletido, e que estou disposto a mudar de verdade, com atitudes, não só com palavras. Quero ouvir mais, entender mais e ser alguém em quem você possa confiar plenamente.</p>
+      <p>Se o seu coração permitir, eu queria muito recomeçar. Sem apagar o que passou, mas aprendendo com ele, pra construir algo ainda mais bonito e forte. No seu tempo, do seu jeito.</p>
+      <p>Me desculpa, meu amor. De todo o coração.</p>
+      <p class="assinatura">Com todo o meu amor ♥</p>
+    </div>
+  </div>
+</section>
+
+<section id="musica" class="centro">
+  <div class="conteudo cartao revelar">
+    <h2>A nossa música</h2>
+    <div class="vinil"></div>
+    <p>Toda vez que eu ouço esta música, é em você que eu penso.</p>
+    <div class="player" id="player"></div>
+  </div>
+</section>
+
+<section id="final" class="centro">
+  <div class="conteudo revelar">
+    <h2>A nossa história</h2>
+    <p>Meu neném, a nossa história ainda tem muitas páginas em branco, e eu quero escrever todas elas com você. Quero os dias bons e os difíceis, as risadas bobas, os planos grandes e os pequenos momentos que ninguém vê.</p><br>
+    <p>Quero continuar construindo, tijolinho por tijolinho, o nosso universo.</p>
+    <span class="grande">💞</span>
+    <h1>Pra sempre, você.</h1>
+    <br><button class="botao" onclick="chuvaDeCoracoes()">Clica aqui ♥</button>
+  </div>
+</section>
+
+<script>
+const motivos = [
+  "Oi meu amor, eu ainda me lembro a primeira vez falei com vc e te achei tão linda que não acreditei que fosse real.",
+  "A primeira vez que senti que realmente estava apaixonado por vc, foi logo nos primeiros dias conversando com vc, quando me peguei pensando em momentos aleatórios, e percebendo a felicidade que eu sentia ao te ver.",
+  "E eu me senti tão importante quando vc me ligou naquela noite que eu estava no bar, mas fiz questão de tentar fazer de  tudo pra te acalmar (coisa que n fiz ultimamente desculpa).",
+  "Vc me faz muito feliz, sinto falta de vc me perturbando com o baralho tirando coisas sobre mim kakakak",
+  "Todos as horas que eu ficava em ligaçao eram as horas mais felizes do meu dia e era e ainda é o motivo dos meus sorrisos.",
+  "Eu penso e já sonhei várias vezes com a com gente se encontrando eu te dando um abraço apertado e beijo tão longo, que eu tenho ctz que choraria de felicidade.",
+  "Dentre tantas pessoas que já conheci nem uma me fez ter sentimentos tão profundos como vc, e mesmo sem te ver pessoalmente, sem poder te abraçar vc me encanta, e me faz ter um amor tão profundo por vc, que nunca nem imaginei sentir.",
+  "Eu te acho tão linda, e tão perfeita, que chego a ficar bravo com vc quando vc fala que não está bonita, e tão tão linda com umas coxas perfeitas, a cinturinha mais linda do mundo, o rosto mais perfeito que tudo a bundinha durinha e perfeita.",
+  "E claro que eu tinha que deixar um motivo apenas pra falar do seu sorriso né, de tudo e de longe das uma parte de vc que mais me encanta ele e tão perfeito que importa oq vc faça quando vc abre esse sorriso pra mim eu me derreto todinho, e eu ainda quero fazer vc estar sempre com esse sorriso perfeito no rosto.",
+  "Eu sei que te chateei e que não tenho sido o namorado perfeito ultimamente, mas nunca nunca duvide do quanto eu te amo, eu faria coisas imprudentes e loucuras por vc, eu não tenho nem ideia do que faria com qual quer um que fizesse mal com vc na minha frente, por isso estou me cobrando tanto por pelo oq fiz com vc.",
+  "Só quero que saiba o quanto vc e especial pra mim eu tenho palavras pra descrever o quanto te amo ♥️.",
+  "Eu estou a noite toda fazendo e editando, isso aqui, já pensei até em mandar flores pra vc (tulipas azuis) n esqueci eu sei oq vc gosta posso n ter a melhor memoria mas ainda consigo lembrar seus gostos.",
+  "Eu prometo que eu vou fazer de tudo pra fazer vc me perdoar eu te amo muito muito mesmo meu amor",
+  "Vc e tão perfeita que não consigo ficar um minuto sem pensar em vc, faço planos todos os dias para ir te ver, como ia me apresentar prós pais, tento ver o gosto deles pra fazer eles gostarem de mim (tenho tanto medo) vc e a pessoa mais importante no mundo pra mim",
+  "Eu espero que gosto e que fique romantico, eu gostaria de recomeçar e a gente voltar a ser como era antes esquecer todas as brigar e discuçoes e apenas voltar a ser 2 pombinhos apaixonados como eramos antes."
+];
+
+// Cole aqui o link da música (YouTube ou Spotify):
+const linkMusica = "";
+
+const lista = document.getElementById('listaMotivos');
+motivos.forEach((m, i) => {
+  const d = document.createElement('div');
+  d.className = 'motivo revelar';
+  d.style.transitionDelay = (i % 3) * 0.15 + 's';
+  const n = document.createElement('div'); n.className = 'num'; n.textContent = i + 1;
+  const p = document.createElement('p'); p.textContent = m;
+  d.append(n, p); lista.appendChild(d);
+});
+
+function montarPlayer(link){
+  const box = document.getElementById('player');
+  if(!link){ box.innerHTML = '<p><em>Em breve, a nossa música toca aqui ♥</em></p>'; return; }
+  let src = '', altura = 152;
+  const yt = link.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+  const sp = link.match(/open\.spotify\.com\/(?:intl-\w+\/)?track\/(\w+)/);
+  if(yt){ src = 'https://www.youtube.com/embed/' + yt[1]; altura = 220; }
+  else if(sp){ src = 'https://open.spotify.com/embed/track/' + sp[1]; }
+  if(src) box.innerHTML = '<iframe src="' + src + '" height="' + altura + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+}
+montarPlayer(linkMusica);
+
+function abrir(){ document.getElementById('abertura').classList.add('sumir'); chuvaDeCoracoes(); }
+
+const simbolos = ['💖','💗','💕','❤️','🌸','💘'];
+function coracao(){
+  const c = document.createElement('div');
+  c.className = 'flutuante';
+  c.textContent = simbolos[Math.floor(Math.random()*simbolos.length)];
+  c.style.left = Math.random()*100 + 'vw';
+  c.style.fontSize = (14 + Math.random()*22) + 'px';
+  c.style.animationDuration = (6 + Math.random()*6) + 's';
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 12000);
+}
+setInterval(coracao, 900);
+function chuvaDeCoracoes(){ for(let i=0;i<40;i++) setTimeout(coracao, i*60); }
+
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('visivel'); }), {threshold:.1});
+document.querySelectorAll('.revelar').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
