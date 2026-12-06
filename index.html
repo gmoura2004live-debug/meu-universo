@@ -41,11 +41,13 @@ section{position:relative;z-index:2;min-height:100vh;padding:5rem 1.5rem;display
 
 /* ===== NOSSA FOTO ===== */
 .foto-caixa{max-height:0;overflow:hidden;opacity:0;transition:max-height 1.6s ease,opacity 1.2s ease}
-.foto-caixa.aberta{max-height:2400px;opacity:1}
+.foto-caixa.aberta{max-height:2600px;opacity:1}
 .foto-moldura{margin:2rem auto 0;width:min(340px,82vw);padding:12px;background:#fff;border-radius:20px;box-shadow:0 18px 45px rgba(201,72,91,.3)}
 .foto-moldura img{width:100%;display:block;border-radius:14px}
 .eu-te-amo{font-family:'Great Vibes',cursive;font-size:clamp(2.6rem,9vw,4rem);color:var(--vermelho);margin-top:1.6rem;opacity:0;transform:scale(.7);transition:opacity 1s ease .8s,transform 1s ease .8s}
 .foto-caixa.aberta .eu-te-amo{opacity:1;transform:scale(1)}
+.bebez{font-family:'Great Vibes',cursive;font-size:1.7rem;color:var(--rosa-forte);margin-top:.6rem;opacity:0;transition:opacity 1s ease 1.4s}
+.foto-caixa.aberta .bebez{opacity:1}
 
 /* ===== CARTA COM SELO ===== */
 .envelope-caixa{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -155,6 +157,7 @@ nav a{color:var(--vermelho);text-decoration:none}
         <img src="foto/file_000000008fb8820eadf3f6f0b9528602.png" alt="Nós dois" onerror="this.src='foto/nos.jpg'">
       </div>
       <p class="eu-te-amo">Eu te amo, meu neném ♥</p>
+      <p class="bebez">Com muito amor do seu bebezão.</p>
     </div>
   </div>
 </section>
