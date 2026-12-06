@@ -18,7 +18,7 @@ h2{font-size:clamp(2.4rem,7vw,3.8rem);margin-bottom:1.5rem;text-align:center}
 #abertura{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:radial-gradient(circle,#fde8ec,var(--rosa));transition:opacity 1.2s,visibility 1.2s}
 #abertura.sumir{opacity:0;visibility:hidden}
 #abertura p{font-size:1.4rem;margin:1rem 0 2rem}
-.botao{background:var(--vermelho);color:#fff;border:none;padding:.9rem 2.2rem;border-radius:50px;font-family:inherit;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 25px rgba(201,72,91,.35);transition:transform .3s}
+.botao{background:var(--vermelho);color:#fff;border:none;padding:.9rem 2.2rem;border-radius:50px;font-family:inherit;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 25px rgba(201,72,91,.35);transition:transform .3s;text-decoration:none;display:inline-block}
 .botao:hover{transform:scale(1.07)}
 .coracao-pulso{font-size:4rem;animation:pulso 1.2s infinite}
 @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
@@ -45,6 +45,7 @@ section{position:relative;z-index:2;min-height:100vh;padding:5rem 1.5rem;display
 .player iframe{width:100%;border:0;border-radius:16px}
 .vinil{width:140px;height:140px;border-radius:50%;margin:0 auto 1.5rem;background:radial-gradient(circle,var(--vermelho) 18%,#222 19%,#333 40%,#222 41%,#333 60%,#222 61%);animation:girar 4s linear infinite}
 @keyframes girar{to{transform:rotate(360deg)}}
+.nome-musica{font-family:'Great Vibes',cursive;font-size:2rem;color:var(--vermelho);margin-bottom:.5rem}
 #final{background:radial-gradient(circle at center,#fde8ec,transparent 70%)}
 #final .grande{font-size:clamp(3rem,10vw,5rem);animation:pulso 1.5s infinite;display:block;margin:1rem 0}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:center;gap:1rem;padding:.7rem;background:rgba(255,248,240,.85);backdrop-filter:blur(6px);flex-wrap:wrap;font-size:1rem}
@@ -108,8 +109,9 @@ nav a{color:var(--vermelho);text-decoration:none}
   <div class="conteudo cartao revelar">
     <h2>A nossa música</h2>
     <div class="vinil"></div>
+    <p class="nome-musica">Heaven</p>
     <p>Toda vez que eu ouço esta música, é em você que eu penso.</p>
-    <div class="player" id="player"></div>
+    <a class="botao" href="https://www.youtube.com/watch?v=3eT464L1YRA" target="_blank" rel="noopener" style="margin-top:1.2rem">▶ Tocar Heaven</a>
   </div>
 </section>
 
@@ -143,9 +145,6 @@ const motivos = [
   "Eu espero que gosto e que fique romantico, eu gostaria de recomeçar e a gente voltar a ser como era antes esquecer todas as brigar e discuçoes e apenas voltar a ser 2 pombinhos apaixonados como eramos antes."
 ];
 
-// Cole aqui o link da música (YouTube ou Spotify):
-const linkMusica = "";
-
 const lista = document.getElementById('listaMotivos');
 motivos.forEach((m, i) => {
   const d = document.createElement('div');
@@ -155,18 +154,6 @@ motivos.forEach((m, i) => {
   const p = document.createElement('p'); p.textContent = m;
   d.append(n, p); lista.appendChild(d);
 });
-
-function montarPlayer(link){
-  const box = document.getElementById('player');
-  if(!link){ box.innerHTML = '<p><em>Em breve, a nossa música toca aqui ♥</em></p>'; return; }
-  let src = '', altura = 152;
-  const yt = link.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
-  const sp = link.match(/open\.spotify\.com\/(?:intl-\w+\/)?track\/(\w+)/);
-  if(yt){ src = 'https://www.youtube.com/embed/' + yt[1]; altura = 220; }
-  else if(sp){ src = 'https://open.spotify.com/embed/track/' + sp[1]; }
-  if(src) box.innerHTML = '<iframe src="' + src + '" height="' + altura + '" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
-}
-montarPlayer(linkMusica);
 
 function abrir(){ document.getElementById('abertura').classList.add('sumir'); chuvaDeCoracoes(); }
 
